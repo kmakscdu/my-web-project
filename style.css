@@ -3,18 +3,99 @@
   box-sizing: border-box;
 }
 
-/* Відступи для кращого відображення контенту на мобільних  */
-main {
-  padding: 0 15px;
+:root {
+  --primary-color: #716449;
+  --text-color: #000000;
+  --bg-color: #ffffff;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.2;
+}
+
+h1 {
+  color: var(--primary-color);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem 0.5rem;
 }
 
 /* 📱 Базовий стан (смартфони): */
 nav ul {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
   list-style: none;
   padding: 0;
+  margin: 0;
+}
+
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Контроль довжини рядка на всіх екранах (включно з 1200px+) */
+main {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.35rem 0.5rem;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+.contact-icon {
+  display: block;
+  object-fit: contain;
+}
+
+/* Видимий фокус для клавіатурної навігації (без outline: none) */
+a:focus,
+button:focus {
+  outline: 3px solid #000;
+  outline-offset: 2px;
 }
 
 /* 💻 Для ширини від 768px: */
@@ -27,19 +108,8 @@ nav ul {
 
   nav ul {
     flex-direction: row;
+    gap: 20px;
   }
-}
-
-@media (min-width: 1200px) {
-  main {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-}
-
-footer {
-  text-align: center;
-  padding: 20px 15px; /* щоб не прилипав до країв і основного контенту */
 }
 
 .projects-container {
@@ -50,22 +120,10 @@ footer {
 }
 
 .project-card:hover {
-  /* сюди стилі при наведенні, наприклад: */
   transform: translateY(-2px);
 }
 
-:root {
-  --primary-color: #716449;
-  --text-color: #000000;
-  --bg-color: #ffffff;
-}
-
-body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  font-family: sans-serif;
-}
-
-h1 {
-  color: var(--primary-color);
+footer {
+  text-align: center;
+  padding: 20px 15px;
 }

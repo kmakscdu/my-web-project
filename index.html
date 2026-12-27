@@ -1,22 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Максим — Портфоліо та контакти</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header>
         <h1>Максим</h1>
-        <nav>
-            <a href="#about">Про мене</a>
-            <a href="#skills">Навички</a>
-            <a href="#contacts">Контакти</a>
+        <nav aria-label="Основна навігація">
+            <ul>
+                <li><a href="#about">Про мене</a></li>
+                <li><a href="#skills">Навички</a></li>
+                <li><a href="#contacts">Контакти</a></li>
+            </ul>
         </nav>
     </header>
-    
+
     <main>
         <section id="about">
             <h2>Про мене</h2>
@@ -24,16 +29,27 @@
             <p>Навчаюсь у Черкаському національному університеті імені Богдана Хмельницького.</p>
             <p>Цікавлюсь малюванням, дизайном, художньою обробкою деревини.</p>
         </section>
-    
+
         <section id="skills">
             <h2>Навички</h2>
-            <p>Маю чудові навички з креслення, ручної та механічної обробки деревини.</p>
+            <article class="skill-card">
+                <h3>Технології та деревообробка</h3>
+                <p>Маю чудові навички з креслення, ручної та механічної обробки деревини.</p>
+            </article>
+        </section>
+
+        <section id="contacts">
+            <h2>Контакти</h2>
+            <a class="contact-link" href="mailto:example@example.com">
+                <img src="image_368c3b.png" alt="" width="24" height="24" class="contact-icon">
+                <span>Email</span>
+            </a>
         </section>
     </main>
-    
+
     <footer>
         <p>© 2026 Максим</p>
     </footer>
-
+    
 </body>
 </html>
