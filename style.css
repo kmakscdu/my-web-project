@@ -73,6 +73,22 @@ section {
   margin-bottom: 2rem;
 }
 
+.search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.search-box input {
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #111;
+}
+
 .contact-link {
   display: inline-flex;
   align-items: center;
@@ -120,13 +136,33 @@ input:focus {
   /* auto-fit автоматично підлаштовує кількість колонок */
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
-  list-style: none;
-  padding: 0;
+}
+
+.project-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px;
+  background-color: #fafafa;
+  transition: transform 0.2s ease;
+}
+
+.project-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+}
+
+.project-card p {
   margin: 0;
 }
 
 .project-card:hover {
   transform: translateY(-2px);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 1rem;
 }
 
 /* Темна тема */
@@ -142,6 +178,18 @@ input:focus {
 .dark-theme a,
 .dark-theme .contact-link {
   color: #8ab4f8;
+}
+
+.dark-theme .project-card {
+  background-color: #1c1c1c;
+  border-color: #444;
+  color: #fff;
+}
+
+.dark-theme .search-box input {
+  background-color: #1c1c1c;
+  color: #fff;
+  border-color: #888;
 }
 
 .dark-theme a:focus,
@@ -174,6 +222,32 @@ input:focus {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-header h2 {
+  margin: 0;
+}
+
+#close-modal {
+  background: transparent;
+  border: 1px solid #555;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.4rem 0.65rem;
+}
+
+#close-modal:hover {
+  background-color: #f0f0f0;
 }
 
 .modal-content form {

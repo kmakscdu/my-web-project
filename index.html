@@ -42,7 +42,11 @@
 
         <section id="projects">
             <h2>Проєкти</h2>
-            <ul id="projects-list" class="projects-container"></ul>
+            <div class="search-box">
+                <label for="search-input">Пошук проєктів</label>
+                <input type="search" id="search-input" placeholder="Наприклад, JavaScript">
+            </div>
+            <div class="projects-container" id="projects-container"></div>
         </section>
 
         <section id="contacts">
@@ -52,15 +56,17 @@
                 <span>Email</span>
             </a>
             <div>
-                <button id="open-modal" type="button">Контакти</button>
+                <button id="open-modal" type="button">Написати повідомлення</button>
             </div>
         </section>
     </main>
 
     <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-content">
-            <h2 id="modal-title">Зворотний зв'язок</h2>
-            <button id="close-modal" type="button">Закрити</button>
+            <div class="modal-header">
+                <h2 id="modal-title">Зворотний зв'язок</h2>
+                <button id="close-modal" type="button" aria-label="Закрити вікно">✕</button>
+            </div>
             <form id="contact-form">
                 <label for="user-name">Ваше ім'я</label>
                 <input type="text" id="user-name" placeholder="Наприклад, Олена">
