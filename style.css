@@ -37,6 +37,7 @@ header {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.75rem;
   padding: 1.5rem 1rem 0.5rem;
 }
 
@@ -80,6 +81,7 @@ section {
   text-decoration: none;
   font-weight: 500;
   padding: 0.35rem 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .contact-link:hover {
@@ -93,7 +95,8 @@ section {
 
 /* Видимий фокус для клавіатурної навігації (без outline: none) */
 a:focus,
-button:focus {
+button:focus,
+input:focus {
   outline: 3px solid #000;
   outline-offset: 2px;
 }
@@ -117,10 +120,66 @@ button:focus {
   /* auto-fit автоматично підлаштовує кількість колонок */
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .project-card:hover {
   transform: translateY(-2px);
+}
+
+/* Темна тема */
+.dark-theme {
+  background-color: #111;
+  color: #fff;
+}
+
+.dark-theme h1 {
+  color: #e2d4b7;
+}
+
+.dark-theme a,
+.dark-theme .contact-link {
+  color: #8ab4f8;
+}
+
+.dark-theme a:focus,
+.dark-theme button:focus,
+.dark-theme input:focus {
+  outline-color: #fff;
+}
+
+/* Модальне вікно */
+.modal {
+  display: none;
+}
+
+.modal.is-open {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  color: #111;
+  padding: 1.5rem;
+  border-radius: 8px;
+  width: min(90%, 28rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 footer {
