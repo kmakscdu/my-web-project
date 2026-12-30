@@ -4,6 +4,7 @@ const projects = [
   {
     id: 1,
     title: "Дерев'яний кухоль",
+    category: "Вироби з дерева",
     materials: "клен, шовковиця, дуб, ясен",
     image: "wooden mug.jpg",
     alt: "Дерев'яний кухоль з різних порід деревини"
@@ -11,6 +12,7 @@ const projects = [
   {
     id: 2,
     title: "Шліфувальний блок",
+    category: "Вироби з дерева",
     materials: "сосна",
     image: "sanding_block.jpg",
     alt: "Дерев'яний шліфувальний блок із наждачним папером"
@@ -18,6 +20,7 @@ const projects = [
   {
     id: 3,
     title: "Підставка для вазонів",
+    category: "Вироби з металу",
     materials: "сталевий дріт",
     image: "plant_stand.jpeg",
     alt: "Трирівнева підставка для вазонів зі сталевого дроту"
@@ -28,6 +31,7 @@ function createProjectCard(project) {
   return `
     <article class="project-card">
       <img src="${project.image}" alt="${project.alt}">
+      <span class="project-category">${project.category}</span>
       <h3>${project.title}</h3>
       <p>Матеріали: ${project.materials}</p>
     </article>
@@ -37,6 +41,8 @@ function createProjectCard(project) {
 console.log(createProjectCard(projects[0]));
 
 const container = document.querySelector('#projects-container');
+const searchInput = document.querySelector('#search-input');
+const categoryFilter = document.querySelector('#category-filter');
 
 function renderProjects(list) {
   if (!container) return;
@@ -51,22 +57,35 @@ function renderProjects(list) {
     .join('');
 }
 
+function filterProjects() {
+  const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+  const selectedCategory = categoryFilter ? categoryFilter.value : "all";
+
+  const filtered = projects.filter(project => {
+    const matchesCategory =
+      selectedCategory === "all" || project.category === selectedCategory;
+
+    const matchesQuery =
+      !query ||
+      project.title.toLowerCase().includes(query) ||
+      project.materials.toLowerCase().includes(query) ||
+      project.category.toLowerCase().includes(query);
+
+    return matchesCategory && matchesQuery;
+  });
+
+  renderProjects(filtered);
+}
+
 renderProjects(projects);
 
-// Пошук проєктів
-const searchInput = document.querySelector('#search-input');
-
+// Пошук і фільтрація проєктів
 if (searchInput) {
-  searchInput.addEventListener('input', () => {
-    const value = searchInput.value.trim().toLowerCase();
+  searchInput.addEventListener('input', filterProjects);
+}
 
-    const filtered = projects.filter(project =>
-      project.title.toLowerCase().includes(value) ||
-      project.materials.toLowerCase().includes(value)
-    );
-
-    renderProjects(filtered);
-  });
+if (categoryFilter) {
+  categoryFilter.addEventListener('change', filterProjects);
 }
 
 // Перемикач теми

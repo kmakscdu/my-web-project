@@ -73,14 +73,29 @@ section {
   margin-bottom: 2rem;
 }
 
-.search-box {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+.search-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
   margin-bottom: 1rem;
 }
 
-.search-box input {
+@media (min-width: 600px) {
+  .search-controls {
+    grid-template-columns: 2fr 1fr;
+    align-items: end;
+  }
+}
+
+.search-box,
+.filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.search-box input,
+.filter-box select {
   padding: 0.5rem 0.75rem;
   font-size: 1rem;
   border: 1px solid #555;
@@ -112,7 +127,8 @@ section {
 /* Видимий фокус для клавіатурної навігації (без outline: none) */
 a:focus,
 button:focus,
-input:focus {
+input:focus,
+select:focus {
   outline: 3px solid #000;
   outline-offset: 2px;
 }
@@ -157,6 +173,14 @@ input:focus {
   background-color: #fff;
 }
 
+.project-category {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4a4231;
+  margin-bottom: 0.25rem;
+}
+
 .project-card h3 {
   margin-top: 0;
   margin-bottom: 0.35rem;
@@ -188,6 +212,10 @@ input:focus {
   color: #e2d4b7;
 }
 
+.dark-theme .project-category {
+  color: #d6c8ad;
+}
+
 .dark-theme a,
 .dark-theme .contact-link {
   color: #8ab4f8;
@@ -203,7 +231,8 @@ input:focus {
   color: #fff;
 }
 
-.dark-theme .search-box input {
+.dark-theme .search-box input,
+.dark-theme .filter-box select {
   background-color: #1c1c1c;
   color: #fff;
   border-color: #888;
@@ -211,7 +240,8 @@ input:focus {
 
 .dark-theme a:focus,
 .dark-theme button:focus,
-.dark-theme input:focus {
+.dark-theme input:focus,
+.dark-theme select:focus {
   outline-color: #fff;
 }
 
