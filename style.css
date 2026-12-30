@@ -134,7 +134,7 @@ input:focus {
 .projects-container {
   display: grid;
   /* auto-fit автоматично підлаштовує кількість колонок */
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
 }
 
@@ -143,12 +143,24 @@ input:focus {
   border-radius: 8px;
   padding: 15px;
   background-color: #fafafa;
+  text-align: center;
   transition: transform 0.2s ease;
+}
+
+.project-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  margin-bottom: 0.75rem;
+  background-color: #fff;
 }
 
 .project-card h3 {
   margin-top: 0;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
+  color: var(--primary-color);
 }
 
 .project-card p {
@@ -171,13 +183,18 @@ input:focus {
   color: #fff;
 }
 
-.dark-theme h1 {
+.dark-theme h1,
+.dark-theme .project-card h3 {
   color: #e2d4b7;
 }
 
 .dark-theme a,
 .dark-theme .contact-link {
   color: #8ab4f8;
+}
+
+.dark-theme .contact-icon {
+  filter: invert(1);
 }
 
 .dark-theme .project-card {

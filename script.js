@@ -1,16 +1,35 @@
 console.log("JS connected!");
 
 const projects = [
-  { id: 1, title: "Сайт-візитка", tech: "HTML/CSS" },
-  { id: 2, title: "Todo App", tech: "JavaScript" },
-  { id: 3, title: "Портфоліо", tech: "HTML/CSS/JS" }
+  {
+    id: 1,
+    title: "Дерев'яний кухоль",
+    materials: "клен, шовковиця, дуб, ясен",
+    image: "wooden mug.jpg",
+    alt: "Дерев'яний кухоль з різних порід деревини"
+  },
+  {
+    id: 2,
+    title: "Шліфувальний блок",
+    materials: "сосна",
+    image: "sanding_block.jpg",
+    alt: "Дерев'яний шліфувальний блок із наждачним папером"
+  },
+  {
+    id: 3,
+    title: "Підставка для вазонів",
+    materials: "сталевий дріт",
+    image: "plant_stand.jpeg",
+    alt: "Трирівнева підставка для вазонів зі сталевого дроту"
+  }
 ];
 
 function createProjectCard(project) {
   return `
     <article class="project-card">
+      <img src="${project.image}" alt="${project.alt}">
       <h3>${project.title}</h3>
-      <p>${project.tech}</p>
+      <p>Матеріали: ${project.materials}</p>
     </article>
   `;
 }
@@ -43,7 +62,7 @@ if (searchInput) {
 
     const filtered = projects.filter(project =>
       project.title.toLowerCase().includes(value) ||
-      project.tech.toLowerCase().includes(value)
+      project.materials.toLowerCase().includes(value)
     );
 
     renderProjects(filtered);
